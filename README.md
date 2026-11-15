@@ -1,6 +1,6 @@
 # Odoo Amount to Text (French)
 
-[![Odoo 19](https://img.shields.io/badge/Odoo-19.0-714B67)](https://www.odoo.com)
+[![Odoo 20](https://img.shields.io/badge/Odoo-20.0-714B67)](https://www.odoo.com)
 [![tests](https://github.com/Junmodeste/odoo-amount-to-text-fr/actions/workflows/tests.yml/badge.svg)](https://github.com/Junmodeste/odoo-amount-to-text-fr/actions/workflows/tests.yml)
 [![License: LGPL-3](https://img.shields.io/badge/License-LGPL--3-blue.svg)](LICENSE)
 
@@ -15,8 +15,8 @@ Le franc CFA (XOF, XAF) s'écrit sans centimes (« Un million deux cent cinquant
 
 ### Prérequis
 
-- Odoo 19 (Community ou Enterprise), modules `account` et `sale`
-- Bibliothèque Python `num2words` (déjà présente dans l'image Docker officielle `odoo:19`)
+- Odoo 20 (Community ou Enterprise), modules `account` et `sale`
+- Bibliothèque Python `num2words` (déjà présente dans l'image Docker officielle `odoo:20`)
 
 ### Installation
 
@@ -28,7 +28,7 @@ Les libellés des devises (hors franc CFA) se modifient dans *Comptabilité > Co
 
 ### Versions supportées
 
-Une branche par version d'Odoo : [`19.0`](https://github.com/Junmodeste/odoo-amount-to-text-fr/tree/19.0) (cette branche), [`18.0`](https://github.com/Junmodeste/odoo-amount-to-text-fr/tree/18.0), [`17.0`](https://github.com/Junmodeste/odoo-amount-to-text-fr/tree/17.0). Tests automatisés (GitHub Actions) sur Odoo 19 Community (image `odoo:19`) + PostgreSQL 16, à chaque push.
+Une branche par version d'Odoo : [`20.0`](https://github.com/Junmodeste/odoo-amount-to-text-fr/tree/20.0) (cette branche), [`19.0`](https://github.com/Junmodeste/odoo-amount-to-text-fr/tree/19.0), [`18.0`](https://github.com/Junmodeste/odoo-amount-to-text-fr/tree/18.0), [`17.0`](https://github.com/Junmodeste/odoo-amount-to-text-fr/tree/17.0). Tests automatisés (GitHub Actions) sur Odoo 20 Community (image `odoo:20`) + PostgreSQL 16, à chaque push.
 
 ### Licence
 
@@ -47,8 +47,8 @@ CFA franc (XOF, XAF) is written without cents ("Un million deux cent cinquante m
 
 ### Requirements
 
-- Odoo 19 (Community or Enterprise), `account` and `sale` modules
-- Python library `num2words` (already shipped in the official `odoo:19` Docker image)
+- Odoo 20 (Community or Enterprise), `account` and `sale` modules
+- Python library `num2words` (already shipped in the official `odoo:20` Docker image)
 
 ### Installation
 
@@ -60,7 +60,7 @@ Currency labels (except CFA franc) can be edited in *Accounting > Configuration 
 
 ### Supported versions
 
-One branch per Odoo version: [`19.0`](https://github.com/Junmodeste/odoo-amount-to-text-fr/tree/19.0) (this branch), [`18.0`](https://github.com/Junmodeste/odoo-amount-to-text-fr/tree/18.0), [`17.0`](https://github.com/Junmodeste/odoo-amount-to-text-fr/tree/17.0). Automated tests (GitHub Actions) run on Odoo 19 Community (`odoo:19` image) + PostgreSQL 16 on every push.
+One branch per Odoo version: [`20.0`](https://github.com/Junmodeste/odoo-amount-to-text-fr/tree/20.0) (this branch), [`19.0`](https://github.com/Junmodeste/odoo-amount-to-text-fr/tree/19.0), [`18.0`](https://github.com/Junmodeste/odoo-amount-to-text-fr/tree/18.0), [`17.0`](https://github.com/Junmodeste/odoo-amount-to-text-fr/tree/17.0). Automated tests (GitHub Actions) run on Odoo 20 Community (`odoo:20` image) + PostgreSQL 16 on every push.
 
 ### License
 
