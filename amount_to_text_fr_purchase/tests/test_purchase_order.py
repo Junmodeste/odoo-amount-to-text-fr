@@ -40,7 +40,7 @@ class TestAmountToTextFrPurchase(AccountTestInvoicingCommon):
                 "product_id": self.product_a.id,
                 "product_qty": 1,
                 "price_unit": 1000,
-                "tax_ids": False,
+                "taxes_id": False,
             })],
         })
         html, _type = self.env["ir.actions.report"]._render_qweb_html(
