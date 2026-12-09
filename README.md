@@ -26,6 +26,8 @@ Le franc CFA (XOF, XAF) s'écrit sans centimes (« Un million deux cent cinquant
 
 Bons de commande fournisseur : le module complémentaire `amount_to_text_fr_purchase` (même dépôt) ajoute le montant en lettres sous le total du bon de commande imprimé. Il s'installe tout seul quand `amount_to_text_fr` et `purchase` sont installés ; copiez simplement son dossier à côté de `amount_to_text_fr`.
 
+![Bon de commande](amount_to_text_fr_purchase/static/description/purchase_order.png)
+
 Les libellés des devises (hors franc CFA) se modifient dans *Comptabilité > Configuration > Devises* (champs « Unité » et « Sous-unité »).
 
 ### Versions supportées
