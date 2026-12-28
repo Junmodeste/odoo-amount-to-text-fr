@@ -1,0 +1,21 @@
+from odoo.tests import TransactionCase, tagged
+
+
+@tagged("post_install", "-at_install")
+class TestCurrencyLabels(TransactionCase):
+
+    def assertWords(self, code, amount, expected):
+        self.assertEqual(self.env.ref(f"base.{code}")._amount_to_text_fr(amount), expected)
+
+    def test_plural_of_singular_labels(self):
+        self.assertWords("GNF", 0, "Zéro franc")
+        self.assertWords("GNF", 1, "Un franc")
+        self.assertWords("GNF", 2, "Deux francs")
+        self.assertWords("GNF", 1000000, "Un million de francs")
+        self.assertWords("MAD", 2500.5, "Deux mille cinq cents dirhams et cinquante centimes")
+        self.assertWords("TND", 2.5, "Deux dinars et cinq cents millimes")
+
+    def test_other_labels_unchanged(self):
+        self.assertWords("RON", 5, "Cinq leu")
+        self.assertWords("USD", 1.01, "Un dollar et un cent")
+        self.assertWords("USD", 2, "Deux dollars")
