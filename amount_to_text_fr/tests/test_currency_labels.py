@@ -15,6 +15,11 @@ class TestCurrencyLabels(TransactionCase):
         self.assertWords("MAD", 2500.5, "Deux mille cinq cents dirhams et cinquante centimes")
         self.assertWords("TND", 2.5, "Deux dinars et cinq cents millimes")
 
+    def test_elision(self):
+        self.assertWords("EUR", 1000000, "Un million d'euros")
+        self.assertWords("JPY", 1000000, "Un million de yens")
+        self.assertWords("UAH", 2000000, "Deux millions de hryvnia")
+
     def test_other_labels_unchanged(self):
         self.assertWords("RON", 5, "Cinq leu")
         self.assertWords("USD", 1.01, "Un dollar et un cent")
