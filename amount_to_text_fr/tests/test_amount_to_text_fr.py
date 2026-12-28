@@ -44,6 +44,20 @@ class TestAmountToTextFr(TestSaleCommon):
         html, _type = self.env["ir.actions.report"]._render_qweb_html("account.account_invoices", invoice.ids)
         self.assertIn("Mille francs CFA", html.decode())
 
+    def test_invoice_report_native_option(self):
+        self.env["res.lang"]._activate_lang("fr_FR")
+        self.env.company.display_invoice_amount_total_words = True
+        invoice = self._create_invoice_one_line(
+            price_unit=1000, currency_id=self.xof.id, partner_id=self.partner_a.id, post=True
+        )
+        # The French invoice has one line, the native one; other languages keep both.
+        for lang, own_line in (("fr_FR", False), ("en_US", True)):
+            with self.subTest(lang=lang):
+                self.partner_a.lang = lang
+                html, _type = self.env["ir.actions.report"]._render_qweb_html("account.account_invoices", invoice.ids)
+                self.assertEqual(html.decode().count("Mille francs CFA"), 1)
+                self.assertEqual('name="amount_total_words_fr"' in html.decode(), own_line)
+
     def test_sale_order_report(self):
         order = self.env["sale.order"].create({
             "partner_id": self.partner_a.id,
