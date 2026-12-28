@@ -1,7 +1,7 @@
 {
     "name": "Amount to Text (French)",
     "summary": "Print the total amount in French words on invoices, quotations and payment receipts",
-    "version": "18.0.1.1.0",
+    "version": "18.0.1.1.1",
     "category": "Accounting/Localizations",
     "license": "LGPL-3",
     "author": "Koffi Modeste Junior",
