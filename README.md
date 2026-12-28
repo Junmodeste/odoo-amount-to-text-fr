@@ -28,6 +28,8 @@ Bons de commande fournisseur : le module complémentaire `amount_to_text_fr_purc
 
 Les libellés des devises (hors franc CFA) se modifient dans *Comptabilité > Configuration > Devises* (champs « Unité » et « Sous-unité »). Écrivez-les au pluriel, par exemple « Francs guinéens » pour le GNF : le module en déduit le singulier.
 
+Si l'option native d'Odoo « Montant total de la facture en toutes lettres » est active, une facture en français n'affiche qu'une ligne, avec le texte de ce module. Une facture dans une autre langue garde les deux lignes.
+
 ### Versions supportées
 
 Une branche par version d'Odoo : [`20.0`](https://github.com/Junmodeste/odoo-amount-to-text-fr/tree/20.0) (cette branche), [`19.0`](https://github.com/Junmodeste/odoo-amount-to-text-fr/tree/19.0), [`18.0`](https://github.com/Junmodeste/odoo-amount-to-text-fr/tree/18.0), [`17.0`](https://github.com/Junmodeste/odoo-amount-to-text-fr/tree/17.0). Tests automatisés (GitHub Actions) sur Odoo 20 Community (image `odoo:20`) + PostgreSQL 16, à chaque push.
@@ -61,6 +63,8 @@ CFA franc (XOF, XAF) is written without cents ("Un million deux cent cinquante m
 Purchase orders: the companion module `amount_to_text_fr_purchase` (same repository) prints the amount in words below the total of printed purchase orders. It installs itself when `amount_to_text_fr` and `purchase` are installed; just copy its folder next to `amount_to_text_fr`.
 
 Currency labels (except CFA franc) can be edited in *Accounting > Configuration > Currencies* ("Unit" and "Subunit" fields). Write them in the plural, for example "Francs guinéens" for GNF: the module works out the singular.
+
+When Odoo's native option "Total amount of invoice in words" is enabled, a French invoice prints a single line, with this module's wording. An invoice in another language keeps both lines.
 
 ### Supported versions
 
