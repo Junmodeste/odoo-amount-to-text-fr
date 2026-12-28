@@ -28,7 +28,7 @@ Bons de commande fournisseur : le module complémentaire `amount_to_text_fr_purc
 
 ![Bon de commande](amount_to_text_fr_purchase/static/description/purchase_order.png)
 
-Les libellés des devises (hors franc CFA) se modifient dans *Comptabilité > Configuration > Devises* (champs « Unité » et « Sous-unité »).
+Les libellés des devises (hors franc CFA) se modifient dans *Comptabilité > Configuration > Devises* (champs « Unité » et « Sous-unité »). Écrivez-les au pluriel, par exemple « Francs guinéens » pour le GNF : le module en déduit le singulier.
 
 ### Versions supportées
 
@@ -62,7 +62,7 @@ CFA franc (XOF, XAF) is written without cents ("Un million deux cent cinquante m
 
 Purchase orders: the companion module `amount_to_text_fr_purchase` (same repository) prints the amount in words below the total of printed purchase orders. It installs itself when `amount_to_text_fr` and `purchase` are installed; just copy its folder next to `amount_to_text_fr`.
 
-Currency labels (except CFA franc) can be edited in *Accounting > Configuration > Currencies* ("Unit" and "Subunit" fields).
+Currency labels (except CFA franc) can be edited in *Accounting > Configuration > Currencies* ("Unit" and "Subunit" fields). Write them in the plural, for example "Francs guinéens" for GNF: the module works out the singular.
 
 ### Supported versions
 
