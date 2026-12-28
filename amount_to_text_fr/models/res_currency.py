@@ -57,5 +57,5 @@ class ResCurrency(models.Model):
         # "un million de francs", "deux milliards d'euros"
         link = ""
         if number and number % 1_000_000 == 0:
-            link = "d'" if unit[:1] in "aeiouyéh" else "de "
+            link = "d'" if unit[:1] in "aeioué" else "de "
         return f"{num2words(number, lang='fr')} {link}{unit}".strip()
