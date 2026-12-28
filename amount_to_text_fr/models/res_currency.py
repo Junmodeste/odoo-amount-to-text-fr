@@ -1,3 +1,5 @@
+import re
+
 from num2words import num2words
 
 from odoo import models
@@ -20,7 +22,10 @@ def _fr_forms(label):
     """Return the singular and the plural of a currency label."""
     if label in SINGULAR_LABELS:
         return label, label + "s"
-    return label.removesuffix("s"), label
+    # "francs guinéens" -> "franc guinéen", "francs congolais" -> "franc congolais",
+    # "dollars des Bermudes" -> "dollar des Bermudes"
+    noun, *complement = re.split(r"(?= d(?:e|es|u)\b| d')", label, maxsplit=1)
+    return "".join([re.sub(r"(?<![ao]i)s\b", "", noun), *complement]), label
 
 
 class ResCurrency(models.Model):

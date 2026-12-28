@@ -20,6 +20,18 @@ class TestCurrencyLabels(TransactionCase):
         self.assertWords("JPY", 1000000, "Un million de yens")
         self.assertWords("UAH", 2000000, "Deux millions de hryvnia")
 
+    def test_singular_of_custom_labels(self):
+        currency = self.env.ref("base.GNF")
+        for label, singular in (
+            ("Francs guinéens", "Un franc guinéen"),
+            ("Francs congolais", "Un franc congolais"),
+            ("Dollars des Bermudes", "Un dollar des bermudes"),
+        ):
+            with self.subTest(label=label):
+                currency.currency_unit_label = label
+                self.assertWords("GNF", 1, singular)
+                self.assertWords("GNF", 5000, f"Cinq mille {label.lower()}")
+
     def test_other_labels_unchanged(self):
         self.assertWords("RON", 5, "Cinq leu")
         self.assertWords("USD", 1.01, "Un dollar et un cent")
