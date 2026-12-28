@@ -5,9 +5,22 @@ from odoo import models
 # Francs CFA (UEMOA / CEMAC) : libellé imposé, jamais de centimes.
 CFA_CURRENCIES = ("XOF", "XAF")
 
+# Odoo ships some labels in the singular ("Franc" for GNF) and others in the plural ("Euros").
+# Only these words take an "s": foreign words ("Leu", "Baht") and custom labels are printed as they are.
+SINGULAR_LABELS = {
+    "cedi", "centavo", "centime", "dinar", "dirham", "escudo", "franc", "naira", "peso", "yen", "yuan",
+}
+
 
 def _upper_first(text):
     return text[:1].upper() + text[1:]
+
+
+def _fr_forms(label):
+    """Return the singular and the plural of a currency label."""
+    if label in SINGULAR_LABELS:
+        return label, label + "s"
+    return label.removesuffix("s"), label
 
 
 class ResCurrency(models.Model):
@@ -31,20 +44,16 @@ class ResCurrency(models.Model):
         fr_lang = next((code for code, _name in self.env["res.lang"].get_installed() if code.startswith("fr")), None)
         currency = self.with_context(lang=fr_lang) if fr_lang else self
         unit = (currency.currency_unit_label or self.name).lower()
-        text = self._fr_words(integral, unit, unit)
+        text = self._fr_words(integral, *_fr_forms(unit))
         if fractional:
             subunit = (currency.currency_subunit_label or "").lower()
-            text += " et " + self._fr_words(fractional, subunit, subunit)
+            text += " et " + self._fr_words(fractional, *_fr_forms(subunit))
         return _upper_first(text)
 
     @staticmethod
     def _fr_words(number, singular, plural):
         """Number in words followed by its unit, with French agreement rules."""
-        if number < 2:
-            # shortcut: Odoo labels are plural ("Euros"), drop the final "s"; edit the label if a currency differs.
-            unit = singular[:-1] if singular == plural and singular.endswith("s") else singular
-        else:
-            unit = plural
+        unit = singular if number < 2 else plural
         # "un million de francs", "deux milliards d'euros"
         link = ""
         if number and number % 1_000_000 == 0:
