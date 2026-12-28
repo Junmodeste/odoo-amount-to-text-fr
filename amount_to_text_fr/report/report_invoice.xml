@@ -2,7 +2,7 @@
 <odoo>
     <template id="report_invoice_document" inherit_id="account.report_invoice_document">
         <xpath expr="//div[@id='total']" position="after">
-            <p class="text-end lh-sm" name="amount_total_words_fr" t-if="o.amount_total_words_fr">
+            <p class="text-end lh-sm" name="amount_total_words_fr" t-if="o.amount_total_words_fr and not o._has_native_amount_in_french()">
                 Amount in words: <br/>
                 <small class="text-muted"><span t-field="o.amount_total_words_fr">Mille francs CFA</span></small>
             </p>
