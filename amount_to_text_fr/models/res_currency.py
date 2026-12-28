@@ -13,6 +13,9 @@ SINGULAR_LABELS = {
     "cedi", "centavo", "centime", "dinar", "dirham", "escudo", "franc", "naira", "peso", "yen", "yuan",
 }
 
+# Written after the decimals of a currency without a subunit label.
+FRACTION_LABELS = {1: "dixièmes", 2: "centièmes", 3: "millièmes"}
+
 
 def _upper_first(text):
     return text[:1].upper() + text[1:]
@@ -48,10 +51,10 @@ class ResCurrency(models.Model):
         # Labels are translatable: read them in an active French language if any (fr_FR, fr_CI...).
         fr_lang = next((code for code, _name in self.env["res.lang"].get_installed() if code.startswith("fr")), None)
         currency = self.with_context(lang=fr_lang) if fr_lang else self
-        unit = (currency.currency_unit_label or self.name).lower()
+        unit = (currency.currency_unit_label or "").lower() or self.name
         text = self._fr_words(integral, *_fr_forms(unit))
         if fractional:
-            subunit = (currency.currency_subunit_label or "").lower()
+            subunit = (currency.currency_subunit_label or "").lower() or FRACTION_LABELS.get(self.decimal_places, "")
             text += " et " + self._fr_words(fractional, *_fr_forms(subunit))
         return _upper_first(text)
 

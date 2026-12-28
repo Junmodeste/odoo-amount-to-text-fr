@@ -32,6 +32,12 @@ class TestCurrencyLabels(TransactionCase):
                 self.assertWords("GNF", 1, singular)
                 self.assertWords("GNF", 5000, f"Cinq mille {label.lower()}")
 
+    def test_missing_labels(self):
+        currency = self.env.ref("base.GBP")
+        currency.write({"currency_unit_label": False, "currency_subunit_label": False})
+        self.assertWords("GBP", 1000.5, "Mille GBP et cinquante centièmes")
+        self.assertWords("GBP", 5.01, "Cinq GBP et un centième")
+
     def test_other_labels_unchanged(self):
         self.assertWords("RON", 5, "Cinq leu")
         self.assertWords("USD", 1.01, "Un dollar et un cent")
