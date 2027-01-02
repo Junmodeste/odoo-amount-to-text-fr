@@ -40,7 +40,7 @@ Odoo **17.0** uniquement. Tests automatisés (GitHub Actions) sur Odoo 17 Commun
 
 ### Auteur
 
-Koffi Modeste Junior — [@Junmodeste](https://github.com/Junmodeste)
+Modeste Junior Koffi — [@Junmodeste](https://github.com/Junmodeste)
 
 ## English
 
@@ -76,4 +76,4 @@ Odoo **17.0** only. Automated tests (GitHub Actions) run on Odoo 17 Community (`
 
 ### Author
 
-Koffi Modeste Junior — [@Junmodeste](https://github.com/Junmodeste)
+Modeste Junior Koffi — [@Junmodeste](https://github.com/Junmodeste)
