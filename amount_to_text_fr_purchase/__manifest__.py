@@ -4,7 +4,7 @@
     "version": "20.0.1.0.0",
     "category": "Inventory/Purchase",
     "license": "LGPL-3",
-    "author": "Koffi Modeste Junior",
+    "author": "Modeste Junior Koffi",
     "website": "https://github.com/Junmodeste/odoo-amount-to-text-fr",
     "depends": ["amount_to_text_fr", "purchase"],
     "data": [
