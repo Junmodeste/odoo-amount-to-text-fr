@@ -4,7 +4,7 @@
     "version": "18.0.1.2.0",
     "category": "Accounting/Localizations",
     "license": "LGPL-3",
-    "author": "Koffi Modeste Junior",
+    "author": "Modeste Junior Koffi",
     "website": "https://github.com/Junmodeste/odoo-amount-to-text-fr",
     "depends": ["account", "sale"],
     "external_dependencies": {"python": ["num2words"]},
